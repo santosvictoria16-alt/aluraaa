@@ -1,0 +1,338 @@
+html_content = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dilemas Digitais & Juventude | Maratona Tech</title>
+    <style>
+        /* RESET E VARIÁVEIS GLORAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-color: #c9d1d9;
+            --heading-color: #ffffff;
+            --primary-accent: #00f2fe;
+            --secondary-accent: #4facfe;
+            --purple-accent: #8a2be2;
+            --border-color: #30363d;
+            --highlight-bg: rgba(0, 242, 254, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* HEADER / HERO SECTION */
+        header {
+            background: linear-gradient(135deg, #0d1117 0%, #1a1f2c 50%, #0d1117 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-accent), var(--purple-accent), transparent);
+        }
+
+        .tag {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary-accent), var(--secondary-accent));
+            color: #000;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 6px 16px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, var(--primary-accent), var(--purple-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #8b949e;
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* SEÇÕES DO PROJETO */
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        section:hover {
+            border-color: var(--primary-accent);
+        }
+
+        h2 {
+            color: var(--heading-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 24px;
+            background: linear-gradient(180deg, var(--primary-accent), var(--purple-accent));
+            border-radius: 4px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        /* CARDS E GRID DE DESENVOLVIMENTO */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid var(--secondary-accent);
+        }
+
+        .card h3 {
+            color: var(--primary-accent);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* DESTAQUE / STATS */
+        .highlight-box {
+            background: var(--highlight-bg);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .highlight-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-accent);
+            line-height: 1;
+        }
+
+        .highlight-text {
+            font-size: 0.95rem;
+            color: #d2a8ff;
+        }
+
+        /* LISTAS DE AÇÃO */
+        ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        ul li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary-accent);
+        }
+
+        /* CALL TO ACTION / CONCLUSÃO */
+        .cta-box {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.15), rgba(0, 242, 254, 0.15));
+            border: 1px solid var(--purple-accent);
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .cta-box h3 {
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border-color);
+            color: #8b949e;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.1rem;
+            }
+            .container {
+                padding: 0 15px;
+            }
+            section {
+                padding: 25px;
+            }
+            .highlight-box {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="tag">Maratona Tech 2026</span>
+        <h1>Dilemas Digitais: <span>O Impacto na Juventude Brasileira</span></h1>
+        <p class="subtitle">Como a hiperconexão, os algoritmos e a desinformação moldam o comportamento, a saúde mental e a desigualdade social no Brasil.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- INTRODUÇÃO -->
+        <section id="introducao">
+            <h2>Introdução: A Geração Conectada</h2>
+            <p>
+                A juventude brasileira nasceu imersa na era da informação. Smartphones e redes sociais deixaram de ser meros instrumentos de comunicação e se tornaram o principal palco de convivência social, aprendizado e expressão cultural dos jovens.
+            </p>
+            <p>
+                No entanto, essa imersão contínua traz à tona profundos <strong>dilemas digitais</strong>. O ecossistema tecnológico, impulsionado por algoritmos focados em reter a atenção a todo custo, gera desafios socioculturais complexos que afetam diretamente o cotidiano e o futuro da juventude no Brasil.
+            </p>
+
+            <div class="highlight-box">
+                <div class="highlight-number">89%</div>
+                <div class="highlight-text">
+                    dos adolescentes brasileiros entre 9 e 17 anos são usuários de internet no Brasil, sendo o celular o principal meio de acesso. (Dados da pesquisa TIC Kids Online Brasil).
+                </div>
+            </div>
+        </section>
+
+        <!-- DESENVOLVIMENTO -->
+        <section id="desenvolvimento">
+            <h2>Desenvolvimento: Âmbito Social e Impactos no Brasil</h2>
+            <p>
+                O impacto do mundo digital no Brasil vai muito além da tela. Ele reflete e amplia dilemas sociais urgentes no contexto da juventude:
+            </p>
+
+            <div class="grid-cards">
+                <div class="card">
+                    <h3>1. Saúde Mental e Pressão Social</h3>
+                    <p>A cultura dos "likes", a busca inalcançável pelo padrão perfeito e a comparação constante alimentam altos índices de ansiedade e depressão entre os jovens brasileiros, gerando dependência digital e isolamento social real.</p>
+                </div>
+
+                <div class="card">
+                    <h3>2. Desigualdade e Exclusão Digital</h3>
+                    <p>Embora muitos jovens estejam conectados, a <em>qualidade</em> do acesso varia drasticamente. A falta de infraestrutura e de dispositivos adequados na periféria e nas zonas rurais limita as oportunidades de educação digital e inserção no mercado de trabalho tecnológico.</p>
+                </div>
+
+                <div class="card">
+                    <h3>3. Desinformação e Bolhas Algorítmicas</h3>
+                    <p>A proliferação de Fake News e o funcionamento das câmaras de eco reforçam discursos de ódio, polarização e desinformação científica/política, afetando o pensamento crítico e a formação cidadã da juventude.</p>
+                </div>
+
+                <div class="card">
+                    <h3>4. Cyberbullying e Segurança Online</h3>
+                    <p>O assédio virtual, o vazamento de dados pessoais e o roubo de identidade são riscos constantes para jovens vulneráveis à falta de letramento digital e privacidade nas redes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSÃO -->
+        <section id="conclusao">
+            <h2>Conclusão: O Caminho para a Cidadania Digital</h2>
+            <p>
+                Os dilemas digitais não devem nos levar ao pessimismo tecnológico, mas sim à **ação consciente**. Para que a tecnologia seja uma força transformadora e inclusiva na vida dos jovens brasileiros, é fundamental ir além do simples consumo passivo.
+            </p>
+            <p>
+                Superar esses impactos sociais exige a construção de uma **Cidadania Digital Ativa**, apoiada em três pilares essenciais:
+            </p>
+
+            <ul>
+                <li><strong>Letramento Mídico e Digital:</strong> Desenvolver o pensamento crítico para checar fontes, identificar fakes e entender a lógica dos algoritmos.</li>
+                <li><strong>Equilíbrio e Saúde Mental:</strong> Promover o uso consciente das redes, priorizando conexões reais e limites saudáveis de tela.</li>
+                <li><strong>Inclusão e Protagonismo Tecnológico:</strong> Formar a juventude não apenas como consumidora, mas como criadora de tecnologia e soluções para a sociedade.</li>
+            </ul>
+
+            <div class="cta-box">
+                <h3>🚀 Desafio Maratona Tech</h3>
+                <p>O futuro da tecnologia depende de como decidimos usá-la hoje. Seja o protagonista dessa mudança: questione, crie e transforme a sua comunidade digital!</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Projeto desenvolvido para o <strong>Maratona Tech</strong> — Dilemas Digitais na Juventude Brasileira.</p>
+    </footer>
+
+</body>
+</html>
+"""
+
+# Salva o arquivo index.html
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("[file-tag: index.html]")
